@@ -2,6 +2,7 @@ datasets/
 runs/
 jobs/
 logs/
+*.pt
 
 # Byte-compiled / optimized / DLL files
 __pycache__/
