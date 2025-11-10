@@ -13,8 +13,8 @@ text = """#!/bin/bash
 #SBATCH --constraint={constraints}
 #SBATCH -t {time_days}-0
 #SBATCH -J {job_name}
-#SBATCH -o {logs_dir}/{job_name}.out
-#SBATCH -e {logs_dir}/{job_name}.err
+#SBATCH -o {logs_dir}/{log_name}.out
+#SBATCH -e {logs_dir}/{log_name}.err
 
 nvidia-smi
 lscpu
@@ -33,13 +33,17 @@ def create_job_file(
     constraints: str = "gpu_cc8.0|gpu_cc8.6",
     time_days: int = 10,
     python_venv: Optional[Path | str] = None,
-    file_name: Optional[str] = None
+    file_name: Optional[str] = None,
+    log_name: Optional[str] = None,
 ):
     if python_venv is None:
         python_venv = PYTHON_VENV_DIR
     
     if file_name is None:
         file_name = job_name
+    
+    if log_name is None:
+        log_name = job_name
     
     job = text.format(
         job_name=job_name,
@@ -49,8 +53,11 @@ def create_job_file(
         constraints=constraints,
         python_venv=python_venv,
         logs_dir=LOGS_DIR,
-        code=code
+        code=code,
+        log_name=log_name,
     )
+
+    JOBS_DIR.mkdir(exist_ok=True, parents=True)
 
     with open(JOBS_DIR / f"{file_name}.sh", "w", encoding="utf8") as f:
         f.write(job)
@@ -74,7 +81,8 @@ def create_training_job_file(
         memory=memory,
         constraints=constraints,
         time_days=time_days,
-        python_venv=python_venv
+        python_venv=python_venv,
+        log_name=f"train_{name}"
     )
 
 
@@ -95,5 +103,6 @@ def create_validation_job_file(
         memory=memory,
         constraints=constraints,
         time_days=time_days,
-        python_venv=python_venv
+        python_venv=python_venv,
+        log_name=f"val_{name}" if not background else f"val_{name}_b"
     )

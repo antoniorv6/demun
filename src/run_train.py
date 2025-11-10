@@ -30,5 +30,5 @@ if __name__ == "__main__":
         trainer=SquarePadTrainer,
         epochs=500,
         imgsz=args.imgsz,
-        name=get_run_name("val", args.name)
+        name=get_run_name("train", args.name)
     )

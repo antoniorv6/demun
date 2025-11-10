@@ -89,7 +89,8 @@ def get_latest_model_by_name(name: str) -> Path:
     newest_model_dir = None
     for dataset in (RUNS_DIR / "classify").iterdir():
         if dataset.is_dir():
-            if dataset.name.split("_")[0] == name:
+            ns = dataset.name.split("_")
+            if len(ns) > 1 and ns[0] == "train" and ns[1] == name:
                 if (newest_model_dir is None or newest_model_dir.name < dataset.name):
                     newest_model_dir = dataset
     
