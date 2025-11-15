@@ -1,3 +1,4 @@
 # Documentation
 
-- [Experiment results](./results.md)
+- [**Experiment Results**](results/README.md)
+- [**Technical Documentation**](./technical-doc.md)
