@@ -1,6 +1,12 @@
 # DeMuN (Detector of Musical Notation)
 
-Working directory of the Demun binary classifier.
+Demun, an image classification model based on the YOLO11N architecture, detects the presence of musical notation in an image, and classifies the type of notation (mensural, choral, modern).
+
+<img src="docs/images/notation-type-examples.png"><br/>
+
+The intended user is an OMR system developer, or a digital library developer who wants to integrate music notation discovery into their system.
+
+Our current best notation-type classifier achieves FPR: **0.57%**, FNR: **2.12%**, and type-detection accuracy: **96.8%**.
 
 ## Getting started
 
