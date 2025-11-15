@@ -32,6 +32,8 @@ Every parameter can be adjusted in the scripts, defaults are:
 Train custom models using [`src/run_train.py`](src/run_train.py).
 Validate models against created datasets using [`src/run_val.py`](src/run_val.py).
 
+Trained models are available in [models](models/).
+
 ## Goals
 
 - **(Q1)** Music notation detection: false positive rate less than 1%, false negative less than 5%.
