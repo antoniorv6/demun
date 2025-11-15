@@ -5,6 +5,7 @@ DATASETS := datasets
 PYTHON := python3
 
 .DEFAULT_GOAL := install
+.PHONY: datasets
 
 # Create venv and install dependencies
 install: $(VENV)/bin/activate
