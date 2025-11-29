@@ -38,5 +38,3 @@ RUNS_DIR = Path(SETTINGS["runs_dir"])
 DATASETS_DIR = PROJECT_WD / os.getenv("DATASETS_DIR", "datasets")
 LOGS_DIR = PROJECT_WD / os.getenv("LOGS_DIR", "logs")
 JOBS_DIR = PROJECT_WD / os.getenv("JOBS_DIR", "jobs")
-
-print(os.environ)
