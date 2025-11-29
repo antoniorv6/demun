@@ -69,7 +69,7 @@ The data are automatically saved into a JSON, providing image path, probabilitie
             1.212667120853439e-05,
             1.3623115592054091e-05
         ],
-        "predicted": "background"
+        "predicted": 0
         },
     ...
     ]

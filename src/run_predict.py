@@ -77,7 +77,7 @@ def save_results(results: Iterable[Results], output_path: str | Path):
                     1.212667120853439e-05,
                     1.3623115592054091e-05
                 ],
-                "predicted": "background"
+                "predicted": 0
                 },
             ...
             ]
@@ -108,7 +108,7 @@ def save_results(results: Iterable[Results], output_path: str | Path):
             {
                 "path": getattr(res, "path", None),
                 "probs": probs_list,
-                "predicted": class_names[np.argmax(probs_list)],  # type: ignore
+                "predicted": int(np.argmax(probs_list)),
             }
         )
 
