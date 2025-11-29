@@ -75,7 +75,7 @@ cifar-10-/
 
 ## Codebase Overview
 
-- **`constants.py`** - Defines all global constants required by the scripts. Paths to data sources must be supplied manually by the user.
+- **`constants.py`** - Loads all global constants from `.env`. Paths to data sources must be supplied manually by the user.
 - **`setup_all_datasets.py`** - Executes all `setup_dataset_<name>.py` scripts, generates the corresponding datasets and SLURM job scripts.
 - **`setup_all_background_dataset.py`** - For every dataset created above, collects all available negative (background) samples and builds a dedicated background-only dataset (using `background_dataset_generator.py`).
 - **`run_train.py`** - Custom training pipeline that integrates the project’s padding preprocessor. Allows selecting datasets by name.
