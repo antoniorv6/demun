@@ -11,9 +11,9 @@ from dataset_generator import create_symlink
 from logger import logger
 from constants import (
     DATASETS_DIR,
-    SOURCE_DIR_MODERN,
-    SOURCE_DIR_CHORAL,
-    SOURCE_DIR_MENSURAL
+    SOURCE_DIR_CHORAL_NEGATIVE,
+    SOURCE_DIR_MENSURAL_NEGATIVE,
+    SOURCE_DIR_MODERN_NEGATIVE
 )
 
 
@@ -52,9 +52,9 @@ def get_data_from_yaml_file(data_yaml: Path) -> list[str]:
 
 
 NEGATIVE_SOURCES = [
-    SOURCE_DIR_CHORAL / "no",
-    SOURCE_DIR_MENSURAL / "no",
-    SOURCE_DIR_MODERN / "no"
+    SOURCE_DIR_MODERN_NEGATIVE,
+    SOURCE_DIR_CHORAL_NEGATIVE,
+    SOURCE_DIR_MENSURAL_NEGATIVE
 ]
 
 BACKGROUND_DATASET_PREFIX = "back"

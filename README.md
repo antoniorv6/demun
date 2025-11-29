@@ -25,7 +25,7 @@ For data distribution over each experiment see [Experiment design](docs/experime
 
 ## How to train and validate models
 
-1) Fill in constants in [`constants.py`](src/constants.py), sources for annotated data etc.
+1) Fill in constants in [`.env`](.env), sources for annotated data etc.
 2) Run `make install`, creates a virtual environment in the project folder.
 3) Run `make datasets`, creates train and test datasets for each one of the experiments along with training slurm script for each scenario.
 4) Run `make background_datasets`, creates test datasets from background images for each one of the experiments along with validation slurm script for each scenario.

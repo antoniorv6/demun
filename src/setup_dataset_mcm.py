@@ -1,9 +1,12 @@
 from constants import (
     DATASETS_DIR,
-    SOURCE_DIR_MODERN,
-    SOURCE_DIR_CHORAL,
-    SOURCE_DIR_MENSURAL,
-    SEED
+    SOURCE_DIR_MENSURAL_POSITIVE,
+    SOURCE_DIR_MENSURAL_NEGATIVE,
+    SOURCE_DIR_CHORAL_POSITIVE,
+    SOURCE_DIR_CHORAL_NEGATIVE,
+    SOURCE_DIR_MODERN_POSITIVE,
+    SOURCE_DIR_MODERN_NEGATIVE,
+    SEED,
 )
 from dataset_generator import split_and_symlink_files
 from utils import write_data_yaml, get_dataset_name
@@ -18,13 +21,13 @@ if __name__ == "__main__":
     COUNT = 1_000
     data = [
         # mcm
-        ("choral", SOURCE_DIR_CHORAL / "yes", COUNT),
-        ("mensural", SOURCE_DIR_MENSURAL / "yes", COUNT),
-        ("modern", SOURCE_DIR_MODERN / "yes", COUNT),
+        ("choral", SOURCE_DIR_CHORAL_POSITIVE, COUNT),
+        ("mensural", SOURCE_DIR_MENSURAL_POSITIVE, COUNT),
+        ("modern", SOURCE_DIR_MODERN_POSITIVE, COUNT),
         # background
-        ("background", SOURCE_DIR_CHORAL / "no", COUNT // 3),
-        ("background", SOURCE_DIR_MENSURAL / "no", COUNT // 3),
-        ("background", SOURCE_DIR_MODERN / "no", COUNT // 3),
+        ("background", SOURCE_DIR_CHORAL_NEGATIVE, COUNT // 3),
+        ("background", SOURCE_DIR_MENSURAL_NEGATIVE, COUNT // 3),
+        ("background", SOURCE_DIR_MODERN_NEGATIVE, COUNT // 3),
     ]
 
     logger.info(f"Outputting to: {OUTPUT_DIR.resolve().absolute()}")
