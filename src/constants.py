@@ -27,14 +27,8 @@ SOURCE_DIR_MENSURAL_NEGATIVE = Path(require_env("SOURCE_DIR_MENSURAL_NEGATIVE"))
 SOURCE_DIR_MODERN_POSITIVE = Path(require_env("SOURCE_DIR_MODERN_POSITIVE"))
 SOURCE_DIR_MODERN_NEGATIVE = Path(require_env("SOURCE_DIR_MODERN_NEGATIVE"))
 
-# Source dirs
-# MCM_SOURCE_DIR = Path(require_env("MCM_SOURCE_DIR"))
-# SOURCE_DIR_CHORAL = MCM_SOURCE_DIR / "choral"
-# SOURCE_DIR_MENSURAL = MCM_SOURCE_DIR / "mensural"
-# SOURCE_DIR_MODERN = Path(os.getenv("SOURCE_DIR_MODERN"))
-
+# Output dirs
 RUNS_DIR = Path(SETTINGS["runs_dir"])
-
 DATASETS_DIR = PROJECT_WD / os.getenv("DATASETS_DIR", "datasets")
 LOGS_DIR = PROJECT_WD / os.getenv("LOGS_DIR", "logs")
 JOBS_DIR = PROJECT_WD / os.getenv("JOBS_DIR", "jobs")
