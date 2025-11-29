@@ -1,6 +1,6 @@
-# DeMuN (Detector of Musical Notation)
+# DeMuN (Detector of Music Notation)
 
-Demun, an image classification model based on the YOLO11N architecture, detects the presence of musical notation in an image, and classifies the type of notation (mensural, choral, modern).
+Demun, an image classification model based on the YOLO11N architecture, detects the presence of music notation in an image, and classifies the type of notation (mensural, choral, modern).
 
 <img src="docs/images/notation-type-examples.png"><br/>
 
