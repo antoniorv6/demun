@@ -8,7 +8,7 @@ PYTHON := python3
 .PHONY: datasets
 
 # Create venv and install dependencies
-install: $(VENV)/bin/activate
+install:
 	@echo ">>> Creating virtual environment in $(VENV)..."
 	$(PYTHON) -m venv $(VENV)
 	@echo ">>> Installing dependencies from requirements.txt..."
